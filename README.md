@@ -1,10 +1,12 @@
 # navidrome-media-pipeline
 
-Scripts and config from a self-hosted [Navidrome](https://www.navidrome.org/) music server on
-Windows with Docker: an hourly unattended ingest that tags and files new music with
-[beets](https://beets.io/), the Navidrome compose file, and a read-only podcast corruption check.
+These are the scripts and config behind my self-hosted [Navidrome](https://www.navidrome.org/)
+music server on Windows and Docker: an hourly ingest that tags and files new music with
+[beets](https://beets.io/) without me touching it, the Navidrome compose file, and a read-only check
+for broken podcast downloads.
 
-The notes below on silent failures and their fixes are as much the point as the scripts.
+Most of my time on this went into failures that didn't log anything. Those are written up below, and
+they're probably more useful than the scripts.
 
 ## Contents
 
@@ -68,9 +70,9 @@ Safety properties:
   gone, rather than subtracting totals. New arrivals during a run once made the count negative
   ("filed -1"), which skipped the rescan after a run that really had filed tracks.
 
-## Silent failures worth knowing about
+## Silent failures
 
-Each of these produced no error. The pipeline looked healthy while doing nothing.
+None of these threw an error. The pipeline looked fine while doing nothing.
 
 - **`ND_SCANSCHEDULE` is silently ignored.** In Navidrome v0.63 the variable is
   `ND_SCANNER_SCHEDULE`, and the scheduled scan is off by default. With the old name the scanner
